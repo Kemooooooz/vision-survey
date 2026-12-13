@@ -233,6 +233,29 @@
     .block-title { margin: 0 0 4px; font-size: 17px; font-weight: 600; color: #fdf8ec; }
     .block-text { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--cream-dim); }
 
+    ul.traits { margin: 4px 0 8px; padding: 0; list-style: none; }
+
+    ul.traits li {
+        position: relative;
+        margin-bottom: 5px;
+        padding-inline-start: 15px;
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: #efe4cc;
+    }
+
+    ul.traits li::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: 9px;
+        width: 7px;
+        height: 1px;
+        background: var(--gold-light);
+    }
+
+    .cost-label { color: var(--gold-light); font-weight: 500; }
+
     ol.steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: s; }
 
     ol.steps li {
@@ -343,7 +366,7 @@
         <h1>عشرة أسئلة، دقيقتين، وتشوف نفسك في سطرين</h1>
         <p class="sub">دوس على الاختيار اللي أقرب ليك. ما في إجابة غلط، وما في سؤال محتاج كتابة.</p>
         <button class="cta" id="start" type="button">يلا نبدأ</button>
-        <p class="hint">النتيجة آخر الصفحة: نوعك، المركبة اللي تناسبك، اللي بيمنعك، وتلات خطوات.</p>
+        <p class="hint">النتيجة آخر الصفحة: نوعك، صفاتك، المركبة اللي تناسبك، اللي بيمنعك، وتلات خطوات.</p>
     </section>
 
     <!-- questions injected here -->
@@ -353,6 +376,17 @@
     <section class="screen" id="s-result">
         <span class="eyebrow">النتيجة</span>
         <p class="type" id="r-type"></p>
+
+        <div class="block">
+            <span class="block-label">صفات بتساعدك</span>
+            <ul class="traits" id="r-helps"></ul>
+            <p class="block-text"><span class="cost-label">الصفة اللي بتكلفك:</span> <span id="r-cost"></span></p>
+        </div>
+
+        <div class="block">
+            <span class="block-label">إزاي تشتغل مع النوع ده</span>
+            <p class="block-text" id="r-work"></p>
+        </div>
 
         <div class="block">
             <span class="block-label">المركبة اللي تناسبك</span>
@@ -372,7 +406,7 @@
 
         <div class="scores" id="r-scores"></div>
 
-        <p class="honest">دي مش قراءة نفسية ولا اختبار معتمد. دي حساب على إجاباتك انت، عشان تشوف نمطك في سطرين وتعرف تبدأ من وين.</p>
+        <p class="honest">دي قراءة خفيفة من إجاباتك انت، مش اختبار نفسي ولا تشخيص. خد منها اللي يفيدك، وسيب الباقي.</p>
 
         <button class="cta ghost" id="again" type="button">أعيد الأسئلة</button>
 
@@ -424,21 +458,33 @@
         finish: {
             type: 'بادي قوي، مقفّل ضعيف: بتوصل لآخر الشغل وبعدها تبدأ حاجة تانية.',
             text: 'اللي بيمنعك إنك ما بتقفل. الجزء الأخير هو اللي فيه الفلوس والاسم، وهو اللي بتسيبه. مش محتاج حماس جديد، محتاج تسليم واحد.',
+            helps: ['بتتحمس بسرعة، وبتقدر تشعل حاجة من الصفر لوحدك', 'بتفكر بصوت عالي، والناس بتفهم فكرتك من أول مرة'],
+            cost: 'بتوصل لآخر الشغل وبعدها بتدور على حاجة جديدة',
+            work: 'اشتغل بخط نهاية قريب: حاجة واحدة مفتوحة، وتسليم كل جمعة. والتفاصيل سيبها لزول معاك.',
             step: 'قاعدة الأسبوع: حاجة واحدة بس مفتوحة. قبل ما تبدأ أي حاجة تانية، اكتب على ورقة: الأولى خلصت ولا لأ؟'
         },
         team: {
             type: 'زول بيجمع الناس، بس شغال لوحده: عندك شبكة، وما عندكش حد شايل التفاصيل.',
             text: 'اللي بيمنعك إن ما في حد بيمسك التفاصيل وراك. انت بتقدر تبدأ وبتوصل للناس، ومحتاج زول واحد يقفل وراك.',
+            helps: ['بتكسب ثقة الناس بسرعة، وبتخليهم يتحركوا بكلامك', 'بتشوف الفرصة في العلاقات، مش في الورق'],
+            cost: 'بتشيل شغل أكبر من طاقتك لوحدك، وبتفتكر إن الطلب مساعدة ضعف',
+            work: 'اشتغل بزول واحد شريك في كل مشروع، واقسموا من أول يوم: انت الناس، وهو التفاصيل.',
             step: 'اختار زول واحد بس (مش تلاتة) يمشي معاك الأسبوع ده، واقسموا الشغل: هو التفاصيل، انت الكلام مع الناس.'
         },
         market: {
             type: 'بتجهّز كتير وبتعرض قليل: بتحب إحساس التقدم بالأداة، والسوق لسه ما شاف حاجة.',
             text: 'اللي بيمنعك إنك بتستنى تجهز قبل ما تسأل السوق. أول زول بيدفع بيعلّمك أكتر من شهر تحضير، وبيعطيك فلوس تدور بيها.',
+            helps: ['بتتعلم بسرعة، وبتجرب أدوات جديدة من غير خوف', 'بتشوف الصورة الكبيرة قبل الناس'],
+            cost: 'بتستنى تجهز كل حاجة قبل ما تعرض، والسوق بيمشي في الوقت ده',
+            work: 'اشتغل بقاعدة: اعرض قبل ما تجهز. أول نسخة تطلع للناس هي اللي بتقول ليك الباقي.',
             step: 'بدل ما تجهّز، اعرض. النهاردة كلّم 3 ناس بالسعر اللي في دماغك، وسجّل ردّهم زي ما قالوه.'
         },
         scatter: {
             type: 'تلات بدايات في نفس الوقت: كل فكرة جديدة بتشيلك من اللي في إيدك.',
             text: 'اللي بيمنعك هو التشتيت. مش قلة وقت ولا قلة فكرة، عندك أفكار أكتر من الوقت، وكل واحدة بتحرق اللي قبلها.',
+            helps: ['عندك أفكار كتير، وبتشوف فرصة في كل حاجة', 'بتتحمس بسرعة، وده بيخليك تبدأ أسرع من الناس'],
+            cost: 'بتفتح باب جديد قبل ما تقفل اللي في إيدك',
+            work: 'اشتغل بفكرة واحدة مفتوحة، والباقي في ملف اسمه: بعد ما أخلص. وزول يسألك كل جمعة: خلصت؟',
             step: 'اكتب تلات أفكارك على ورقة، اختار واحدة بس، والتنتين التانيات حطهم في ملف اسمه: بعد ما أخلص.'
         }
     };
@@ -654,6 +700,16 @@
         document.getElementById('r-vehicle').textContent = vehicle.name;
         document.getElementById('r-vehicle-why').textContent = vehicle.why;
         document.getElementById('r-blocker').textContent = blocker.text;
+
+        var helps = document.getElementById('r-helps');
+        helps.innerHTML = '';
+        blocker.helps.forEach(function (t) {
+            var li = document.createElement('li');
+            li.textContent = t;
+            helps.appendChild(li);
+        });
+        document.getElementById('r-cost').textContent = blocker.cost;
+        document.getElementById('r-work').textContent = blocker.work;
 
         var steps = document.getElementById('r-steps');
         steps.innerHTML = '';
